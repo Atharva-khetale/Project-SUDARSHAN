@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/uav_platform.db
+      - MODELS_DIR=/app/models
+      - MLFLOW_TRACKING_URI=sqlite:////app/data/mlflow.db
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["python", "-m", "src.dashboard.app"]
+    ports:
+      - "8050:8050"
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  seed:
+    build: .
+    command: ["python", "scripts/seed_and_train.py"]
+    environment:
+      - DATABASE_URL=sqlite:////app/data/uav_platform.db
+      - MODELS_DIR=/app/models
+      - MLFLOW_TRACKING_URI=sqlite:////app/data/mlflow.db
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    depends_on:
+      - api
+    profiles:
+      - seed
+    restart: "no"
