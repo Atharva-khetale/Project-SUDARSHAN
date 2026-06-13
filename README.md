@@ -1,5 +1,11 @@
 # 🚁 AI-Powered Drone Traffic Management Platform
 
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)]
+[![FastAPI](https://img.shields.io/badge/FastAPI-Production-green.svg)]
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)]
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success.svg)]
+[![ML](https://img.shields.io/badge/ML-XGBoost%20%7C%20RandomForest-orange.svg)]
+
 A production-oriented **UAV Deconfliction, Analytics & Risk Prediction system** — transformed from a 2-file matplotlib prototype into a full-stack platform with a REST API, analytics engine, interactive dashboard, and ML risk prediction.
 
 ---
