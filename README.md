@@ -72,8 +72,8 @@ src/
 ### 1. Install
 
 ```bash
-git clone https://github.com/your-username/uav-platform.git
-cd uav-platform
+git clone https://github.com/Atharva-khetale/Project-SUDARSHAN.git
+cd Project-SUDARSHAN
 pip install -r requirements.txt
 ```
 
