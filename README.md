@@ -1,4 +1,4 @@
-# 🚁 AI-Powered Drone Traffic Management Platform
+# Project-SUDARSHAN: AI-Powered Drone Traffic Management Platform
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)]
 [![FastAPI](https://img.shields.io/badge/FastAPI-Production-green.svg)]
